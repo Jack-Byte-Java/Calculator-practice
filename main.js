@@ -1,17 +1,17 @@
 const add = (a, b) => {
-    return a + b;
+  return a + b;
 };
 
 const subtract = (a, b) => {
-    return a - b;
+  return a - b;
 };
 
 const multiply = (a, b) => {
-    return a * b;
+  return a * b;
 };
 
 const divide = (a, b) => {
-    return a / b;
+  return a / b;
 };
 
 let num1 = 0;
@@ -19,52 +19,57 @@ let op = "";
 let num2 = 0;
 
 const operate = (num1, op, num2) => {
-    switch (op) {
-        case "+":
-            return add(num1, num2);
-        case "-":
-            return subtract(num1, num2);
-        case "*":
-            return multiply(num1, num2);
-        case "/":
-            return divide(num1, num2);
-    }
+  switch (op) {
+    case "+":
+      return add(num1, num2);
+    case "-":
+      return subtract(num1, num2);
+    case "*":
+      return multiply(num1, num2);
+    case "/":
+      return divide(num1, num2);
+  }
 };
 
-const topSymbols = ["AC", "C", "/"];
-
-const middleSymbols = [
-    "7",
-    "8",
-    "9",
-    "*",
-    "4",
-    "5",
-    "6",
-    "-",
-    "1",
-    "2",
-    "3",
-    "+",
+const buttons = [
+  "x",
+  "/",
+  "-",
+  "+",
+  "9",
+  "8",
+  "7",
+  "6",
+  "5",
+  "4",
+  "3",
+  "2",
+  "1",
+  "0",
+  "=",
+  "C",
 ];
 
-const bottomSymbols = ["0", ".", "="];
-
-const body = document.body;
+const body = document.getElementsByTagName("body")[0];
 
 const calculator = document.createElement("div");
+calculator.setAttribute("id", "calculator");
 
-const topContainer = document.createElement("div");
-topContainer.setAttribute("id", "top");
+const display = document.createElement("div");
+display.setAttribute("id", "display");
+display.innerText = "69"
+calculator.appendChild(display);
 
-const middleContainer = document.createElement("div");
-middleContainer.setAttribute("id", "middle");
+const buttonContainer = document.createElement("div");
+buttonContainer.setAttribute("id", "buttons");
 
-const bottomContainer = document.createElement("div");
-bottomContainer = document.createAttribute("id", "bottom");
+for (let i = 0; i < buttons.length; i++) {
+  const calculatorButton = document.createElement("button");
+  calculatorButton.className = "button";
+  calculatorButton.innerText = buttons[i];
+  buttonContainer.appendChild(calculatorButton);
+}
 
-calculator.appendChild(topContainer);
-calculator.appendChild(middleContainer);
-calculator.appendChild(bottomContainer);
+calculator.appendChild(buttonContainer);
 
-body.appendChild(body);
+body.appendChild(calculator);
