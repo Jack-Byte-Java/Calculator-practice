@@ -31,6 +31,8 @@ const operate = (num1, op, num2) => {
   }
 };
 
+let displayArray = [];
+
 const buttons = [
   "x",
   "/",
@@ -57,7 +59,6 @@ calculator.setAttribute("id", "calculator");
 
 const display = document.createElement("div");
 display.setAttribute("id", "display");
-display.innerText = "69"
 calculator.appendChild(display);
 
 const buttonContainer = document.createElement("div");
@@ -67,6 +68,16 @@ for (let i = 0; i < buttons.length; i++) {
   const calculatorButton = document.createElement("button");
   calculatorButton.className = "button";
   calculatorButton.innerText = buttons[i];
+  calculatorButton.setAttribute("id", buttons[i]);
+  buttons[i] !== "C" && buttons[i] !== "="
+    ? calculatorButton.addEventListener("click", (e) => {
+        display.innerText = display.innerText + e.target.innerText;
+        displayArray.push(e.target.innerText);
+      })
+    : calculatorButton.addEventListener("click", () => {
+        display.innerHTML = "";
+        displayArray = [];
+      });
   buttonContainer.appendChild(calculatorButton);
 }
 
