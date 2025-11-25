@@ -99,9 +99,9 @@ for (let i = 0; i < buttons.length; i++) {
   calculatorButton.classList.contains("number")
     ? calculatorButton.addEventListener("click", (e) => {
         if (
-          (operator && lastButton !== "decimal") ||
-          (!operator && display.innerText === "0") ||
-          lastButton === "equals"
+          lastButton === "" ||
+          lastButton === "equals" ||
+          lastButton === "operator"
         ) {
           display.innerText = e.target.innerText;
           decimalPlace = false;
@@ -147,7 +147,7 @@ for (let i = 0; i < buttons.length; i++) {
         operator = "";
         display.innerText = "0";
         decimalPlace = false;
-        lastButton = "clear";
+        lastButton = "";
       });
   buttonContainer.appendChild(calculatorButton);
 }
