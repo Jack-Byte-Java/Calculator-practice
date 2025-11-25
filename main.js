@@ -19,26 +19,26 @@ const divide = (a, b) => {
   return ans.toString();
 };
 
-const handleNumberClick = (e) => {
+const handleNumberClick = (number) => {
   if (
     lastButton === "" ||
     lastButton === "equals" ||
     lastButton === "operator"
   ) {
-    display.innerText = e.target.innerText;
+    display.innerText = number;
     decimalPlace = false;
   } else {
-    display.innerText = display.innerText + e.target.innerText;
+    display.innerText = display.innerText + number;
   }
   lastButton = "number";
 };
 
-const handleOperatorClick = (e) => {
+const handleOperatorClick = (op) => {
   if (operator && lastButton === "number") {
     display.innerText = operate(total, operator, Number(display.innerText));
   }
   total = Number(display.innerText);
-  operator = e.target.innerText;
+  operator = op;
   lastButton = "operator";
   decimalPlace = false;
 };
@@ -164,9 +164,13 @@ for (let i = 0; i < buttons.length; i++) {
   calculatorButton.setAttribute("id", buttons[i]);
 
   calculatorButton.classList.contains("number")
-    ? calculatorButton.addEventListener("click", (e) => handleNumberClick(e))
+    ? calculatorButton.addEventListener("click", (e) =>
+        handleNumberClick(e.target.innerText)
+      )
     : calculatorButton.classList.contains("operator")
-    ? calculatorButton.addEventListener("click", (e) => handleOperatorClick(e))
+    ? calculatorButton.addEventListener("click", (e) =>
+        handleOperatorClick(e.target.innerText)
+      )
     : calculatorButton.classList.contains("equals")
     ? calculatorButton.addEventListener("click", handleEqualsClick)
     : calculatorButton.classList.contains("decimal")
@@ -184,5 +188,19 @@ body.appendChild(calculator);
 //TODO: move all the event listener function into it's own separate functions then
 // pass in the function to the click and keydown events
 body.addEventListener("keydown", (e) => {
-  console.log(e.key);
+  if (e.key === "Escape") {
+    handleClearClick();
+  } else if (e.key === "=") {
+    handleEqualsClick();
+  } else if (e.key === ".") {
+    handleDecimalClick();
+  } else if (e.key === "Backspace") {
+    handleDeleteClick();
+  } else if (!isNaN(e.key)) {
+    handleNumberClick(e.key);
+  } else if (buttons.includes(e.key)) {
+    handleOperatorClick(e.key);
+  }
+  console.log(e.key, e.key in buttons);
+  console.log(typeof e.key);
 });
