@@ -19,6 +19,70 @@ const divide = (a, b) => {
   return ans.toString();
 };
 
+const handleNumberClick = (e) => {
+  if (
+    lastButton === "" ||
+    lastButton === "equals" ||
+    lastButton === "operator"
+  ) {
+    display.innerText = e.target.innerText;
+    decimalPlace = false;
+  } else {
+    display.innerText = display.innerText + e.target.innerText;
+  }
+  lastButton = "number";
+};
+
+const handleOperatorClick = (e) => {
+  if (operator && lastButton === "number") {
+    display.innerText = operate(total, operator, Number(display.innerText));
+  }
+  total = Number(display.innerText);
+  operator = e.target.innerText;
+  lastButton = "operator";
+  decimalPlace = false;
+};
+
+const handleEqualsClick = () => {
+  display.innerText = operator
+    ? operate(total, operator, Number(display.innerText))
+    : display.innerText;
+  total = Number(display.innerText);
+  operator = "";
+  lastButton = "equals";
+};
+
+const handleDecimalClick = () => {
+  if (!decimalPlace) {
+    decimalPlace = true;
+    display.innerText =
+      lastButton === "operator" ? "0." : display.innerText + ".";
+  }
+  lastButton = "decimal";
+};
+
+const handleDeleteClick = () => {
+  if (display.innerText.length > 0) {
+    let displayArray = display.innerText.split("");
+    let lastSymbol = displayArray.pop();
+    display.innerText = displayArray.join("");
+    if (lastSymbol === ".") {
+      decimalPlace = false;
+    }
+    if (lastButton === "operator") {
+      total = Number(display.innerText);
+    }
+  }
+};
+
+const handleClearClick = () => {
+  total = 0;
+  operator = "";
+  display.innerText = "0";
+  decimalPlace = false;
+  lastButton = "";
+};
+
 let num1 = 0;
 let op = "";
 let num2 = 0;
@@ -100,75 +164,25 @@ for (let i = 0; i < buttons.length; i++) {
   calculatorButton.setAttribute("id", buttons[i]);
 
   calculatorButton.classList.contains("number")
-    ? calculatorButton.addEventListener("click", (e) => {
-        if (
-          lastButton === "" ||
-          lastButton === "equals" ||
-          lastButton === "operator"
-        ) {
-          display.innerText = e.target.innerText;
-          decimalPlace = false;
-        } else {
-          display.innerText = display.innerText + e.target.innerText;
-        }
-        lastButton = "number";
-      })
+    ? calculatorButton.addEventListener("click", (e) => handleNumberClick(e))
     : calculatorButton.classList.contains("operator")
-    ? calculatorButton.addEventListener("click", () => {
-        if (operator && lastButton === "number") {
-          display.innerText = operate(
-            total,
-            operator,
-            Number(display.innerText)
-          );
-        }
-        total = Number(display.innerText);
-        operator = calculatorButton.innerText;
-        lastButton = "operator";
-        decimalPlace = false;
-      })
+    ? calculatorButton.addEventListener("click", (e) => handleOperatorClick(e))
     : calculatorButton.classList.contains("equals")
-    ? calculatorButton.addEventListener("click", () => {
-        display.innerText = operator
-          ? operate(total, operator, Number(display.innerText))
-          : display.innerText;
-        total = Number(display.innerText);
-        operator = "";
-        lastButton = "equals";
-      })
+    ? calculatorButton.addEventListener("click", handleEqualsClick)
     : calculatorButton.classList.contains("decimal")
-    ? calculatorButton.addEventListener("click", () => {
-        if (!decimalPlace) {
-          decimalPlace = true;
-          display.innerText =
-            lastButton === "operator" ? "0." : display.innerText + ".";
-        }
-        lastButton = "decimal";
-      })
+    ? calculatorButton.addEventListener("click", handleDecimalClick)
     : calculatorButton.classList.contains("delete")
-    ? calculatorButton.addEventListener("click", () => {
-        if (display.innerText.length > 0) {
-          let displayArray = display.innerText.split("");
-          let lastSymbol = displayArray.pop();
-          display.innerText = displayArray.join("");
-          if (lastSymbol === ".") {
-            decimalPlace = false;
-          }
-          if (lastButton === "operator") {
-            total = Number(display.innerText);
-          }
-        }
-      })
-    : calculatorButton.addEventListener("click", () => {
-        total = 0;
-        operator = "";
-        display.innerText = "0";
-        decimalPlace = false;
-        lastButton = "";
-      });
+    ? calculatorButton.addEventListener("click", handleDeleteClick)
+    : calculatorButton.addEventListener("click", handleClearClick);
   buttonContainer.appendChild(calculatorButton);
 }
 
 calculator.appendChild(buttonContainer);
 
 body.appendChild(calculator);
+
+//TODO: move all the event listener function into it's own separate functions then
+// pass in the function to the click and keydown events
+body.addEventListener("keydown", (e) => {
+  console.log(e.key);
+});
