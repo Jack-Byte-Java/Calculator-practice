@@ -1,21 +1,21 @@
 const add = (a, b) => {
-  let ans = a + b;
+  let ans = Math.round((a + b) * 100000) / 100000;
   return ans.toString();
 };
 
 const subtract = (a, b) => {
-  let ans = a - b;
+  let ans = Math.round((a - b) * 100000) / 100000;
   return ans.toString();
 };
 
 const multiply = (a, b) => {
-  let ans = a * b;
+  let ans = Math.round(a * b * 100000) / 100000;
   return ans.toString();
 };
 
 const divide = (a, b) => {
   if (b === 0) return "Nice try :)";
-  let ans = Math.round(a / b * 100) / 100;
+  let ans = Math.round((a / b) * 100000) / 100000;
   return ans.toString();
 };
 
@@ -42,6 +42,8 @@ let operator = "";
 
 let lastButton = "";
 
+let decimalPlace = false;
+
 const buttons = [
   "*",
   "/",
@@ -59,6 +61,7 @@ const buttons = [
   "0",
   "=",
   "C",
+  ".",
 ];
 
 const body = document.getElementsByTagName("body")[0];
@@ -78,14 +81,16 @@ for (let i = 0; i < buttons.length; i++) {
   const calculatorButton = document.createElement("button");
   calculatorButton.classList.add("button");
 
-  if (!isNaN(buttons[i])) {
-    calculatorButton.classList.add("number");
-  } else if (buttons[i] !== "C" && buttons[i] !== "=") {
-    calculatorButton.classList.add("operator");
-  } else if (buttons[i] !== "C") {
-    calculatorButton.classList.add("equals");
-  } else {
+  if (buttons[i] === "C") {
     calculatorButton.classList.add("clear");
+  } else if (buttons[i] === "=") {
+    calculatorButton.classList.add("equals");
+  } else if (buttons[i] === ".") {
+    calculatorButton.classList.add("decimal");
+  } else if (!isNaN(buttons[i])) {
+    calculatorButton.classList.add("number");
+  } else {
+    calculatorButton.classList.add("operator");
   }
 
   calculatorButton.innerText = buttons[i];
@@ -94,11 +99,12 @@ for (let i = 0; i < buttons.length; i++) {
   calculatorButton.classList.contains("number")
     ? calculatorButton.addEventListener("click", (e) => {
         if (
-          operator ||
+          (operator && lastButton !== "decimal") ||
           (!operator && display.innerText === "0") ||
           lastButton === "equals"
         ) {
           display.innerText = e.target.innerText;
+          decimalPlace = false;
         } else {
           display.innerText = display.innerText + e.target.innerText;
         }
@@ -116,6 +122,7 @@ for (let i = 0; i < buttons.length; i++) {
         total = Number(display.innerText);
         operator = calculatorButton.innerText;
         lastButton = "operator";
+        decimalPlace = false;
       })
     : calculatorButton.classList.contains("equals")
     ? calculatorButton.addEventListener("click", () => {
@@ -126,10 +133,20 @@ for (let i = 0; i < buttons.length; i++) {
         operator = "";
         lastButton = "equals";
       })
+    : calculatorButton.classList.contains("decimal")
+    ? calculatorButton.addEventListener("click", () => {
+        if (!decimalPlace) {
+          decimalPlace = true;
+          display.innerText =
+            lastButton === "operator" ? "0." : display.innerText + ".";
+        }
+        lastButton = "decimal";
+      })
     : calculatorButton.addEventListener("click", () => {
         total = 0;
         operator = "";
         display.innerText = "0";
+        decimalPlace = false;
         lastButton = "clear";
       });
   buttonContainer.appendChild(calculatorButton);
