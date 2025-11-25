@@ -3,6 +3,7 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
+  flex-shrink: 0;
 }
 
 #display {
@@ -21,16 +22,38 @@ body {
   width: 15%;
   background-color: lightgray;
   border-radius: 5px;
-  padding: 1rem
+  padding: 1rem;
+  box-shadow: 5px 5px;
 }
 
 #buttons {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .button {
   padding: 1rem;
   margin: 5px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.operator {
+  background-color: chocolate;
+}
+
+.equals {
+  background-color: green;
+  color: lightgray;
+}
+
+.clear {
+  background-color: crimson;
+  color: lightgray;
+}
+
+.delete {
+  background-color: goldenrod;
 }
