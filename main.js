@@ -31,10 +31,12 @@ const operate = (num1, op, num2) => {
   }
 };
 
-let displayArray = [];
+let total = 0;
+
+let operator = "";
 
 const buttons = [
-  "x",
+  "*",
   "/",
   "-",
   "+",
@@ -59,6 +61,7 @@ calculator.setAttribute("id", "calculator");
 
 const display = document.createElement("div");
 display.setAttribute("id", "display");
+display.innerText = "0";
 calculator.appendChild(display);
 
 const buttonContainer = document.createElement("div");
@@ -66,17 +69,53 @@ buttonContainer.setAttribute("id", "buttons");
 
 for (let i = 0; i < buttons.length; i++) {
   const calculatorButton = document.createElement("button");
-  calculatorButton.className = "button";
+  calculatorButton.classList.add("button");
+
+  if (!isNaN(buttons[i])) {
+    calculatorButton.classList.add("number");
+  } else if (buttons[i] !== "C" && buttons[i] !== "=") {
+    calculatorButton.classList.add("operator");
+  } else if (buttons[i] !== "C") {
+    calculatorButton.classList.add("equals");
+  } else {
+    calculatorButton.classList.add("clear");
+  }
+
   calculatorButton.innerText = buttons[i];
   calculatorButton.setAttribute("id", buttons[i]);
-  buttons[i] !== "C" && buttons[i] !== "="
+
+  calculatorButton.classList.contains("number")
     ? calculatorButton.addEventListener("click", (e) => {
-        display.innerText = display.innerText + e.target.innerText;
-        displayArray.push(e.target.innerText);
+        if (operator || (!operator && display.innerText === "0")) {
+          display.innerText = e.target.innerText;
+        } else {
+          display.innerText = display.innerText + e.target.innerText;
+        }
+      })
+    : calculatorButton.classList.contains("operator")
+    ? calculatorButton.addEventListener("click", () => {
+        if (operator) {
+          display.innerText = operate(
+            total,
+            operator,
+            Number(display.innerText)
+          );
+        }
+        total = Number(display.innerText);
+        operator = calculatorButton.innerText;
+      })
+    : calculatorButton.classList.contains("equals")
+    ? calculatorButton.addEventListener("click", () => {
+        display.innerText = operator
+          ? operate(total, operator, Number(display.innerText)).toString()
+          : display.innerText;
+        total = Number(display.innerText);
+        operator = "";
       })
     : calculatorButton.addEventListener("click", () => {
-        display.innerHTML = "";
-        displayArray = [];
+        total = 0;
+        operator = "";
+        display.innerText = "0";
       });
   buttonContainer.appendChild(calculatorButton);
 }
