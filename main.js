@@ -62,6 +62,7 @@ const buttons = [
   "=",
   "C",
   ".",
+  "DEL",
 ];
 
 const body = document.getElementsByTagName("body")[0];
@@ -87,6 +88,8 @@ for (let i = 0; i < buttons.length; i++) {
     calculatorButton.classList.add("equals");
   } else if (buttons[i] === ".") {
     calculatorButton.classList.add("decimal");
+  } else if (buttons[i] === "DEL") {
+    calculatorButton.classList.add("delete");
   } else if (!isNaN(buttons[i])) {
     calculatorButton.classList.add("number");
   } else {
@@ -141,6 +144,20 @@ for (let i = 0; i < buttons.length; i++) {
             lastButton === "operator" ? "0." : display.innerText + ".";
         }
         lastButton = "decimal";
+      })
+    : calculatorButton.classList.contains("delete")
+    ? calculatorButton.addEventListener("click", () => {
+        if (display.innerText.length > 0) {
+          let displayArray = display.innerText.split("");
+          let lastSymbol = displayArray.pop();
+          display.innerText = displayArray.join("");
+          if (lastSymbol === ".") {
+            decimalPlace = false;
+          }
+          if (lastButton === "operator") {
+            total = Number(display.innerText);
+          }
+        }
       })
     : calculatorButton.addEventListener("click", () => {
         total = 0;
