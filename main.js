@@ -1,17 +1,22 @@
 const add = (a, b) => {
-  return a + b;
+  let ans = a + b;
+  return ans.toString();
 };
 
 const subtract = (a, b) => {
-  return a - b;
+  let ans = a - b;
+  return ans.toString();
 };
 
 const multiply = (a, b) => {
-  return a * b;
+  let ans = a * b;
+  return ans.toString();
 };
 
 const divide = (a, b) => {
-  return a / b;
+  if (b === 0) return "Nice try :)";
+  let ans = Math.round(a / b * 100) / 100;
+  return ans.toString();
 };
 
 let num1 = 0;
@@ -34,6 +39,8 @@ const operate = (num1, op, num2) => {
 let total = 0;
 
 let operator = "";
+
+let lastButton = "";
 
 const buttons = [
   "*",
@@ -86,15 +93,20 @@ for (let i = 0; i < buttons.length; i++) {
 
   calculatorButton.classList.contains("number")
     ? calculatorButton.addEventListener("click", (e) => {
-        if (operator || (!operator && display.innerText === "0")) {
+        if (
+          operator ||
+          (!operator && display.innerText === "0") ||
+          lastButton === "equals"
+        ) {
           display.innerText = e.target.innerText;
         } else {
           display.innerText = display.innerText + e.target.innerText;
         }
+        lastButton = "number";
       })
     : calculatorButton.classList.contains("operator")
     ? calculatorButton.addEventListener("click", () => {
-        if (operator) {
+        if (operator && lastButton === "number") {
           display.innerText = operate(
             total,
             operator,
@@ -103,19 +115,22 @@ for (let i = 0; i < buttons.length; i++) {
         }
         total = Number(display.innerText);
         operator = calculatorButton.innerText;
+        lastButton = "operator";
       })
     : calculatorButton.classList.contains("equals")
     ? calculatorButton.addEventListener("click", () => {
         display.innerText = operator
-          ? operate(total, operator, Number(display.innerText)).toString()
+          ? operate(total, operator, Number(display.innerText))
           : display.innerText;
         total = Number(display.innerText);
         operator = "";
+        lastButton = "equals";
       })
     : calculatorButton.addEventListener("click", () => {
         total = 0;
         operator = "";
         display.innerText = "0";
+        lastButton = "clear";
       });
   buttonContainer.appendChild(calculatorButton);
 }
